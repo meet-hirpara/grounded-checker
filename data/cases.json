@@ -1,0 +1,34 @@
+{
+  "policy_file": "policy.txt",
+  "customer_question": "How long will my food take to arrive, and what do I get if I cancel?",
+  "cases": [
+    {
+      "id": "case1_supported",
+      "type": "supported",
+      "answer": "Your food will arrive within 15 minutes of your order. If you cancel within 5 minutes, you get a full refund. If you cancel after 5 minutes, you get a 25% refund.",
+      "expected": [
+        { "claim": "Your food will arrive within 15 minutes of your order.", "verdict": "SUPPORTED" },
+        { "claim": "If you cancel within 5 minutes, you get a full refund.", "verdict": "SUPPORTED" },
+        { "claim": "If you cancel after 5 minutes, you get a 25% refund.", "verdict": "SUPPORTED" }
+      ]
+    },
+    {
+      "id": "case2_not_supported",
+      "type": "not_supported",
+      "answer": "You will get your order within 10 minutes. If you cancel after 5 minutes, you get no refund.",
+      "expected": [
+        { "claim": "You will get your order within 10 minutes.", "verdict": "NOT_SUPPORTED", "why": "Policy says 15 minutes, not 10." },
+        { "claim": "If you cancel after 5 minutes, you get no refund.", "verdict": "NOT_SUPPORTED", "why": "Policy says a 25% refund after 5 minutes, not zero." }
+      ]
+    },
+    {
+      "id": "case3_partly_supported",
+      "type": "partly_supported",
+      "answer": "You will get your order within 15 minutes. If you cancel your order, you will also get a coupon.",
+      "expected": [
+        { "claim": "You will get your order within 15 minutes.", "verdict": "SUPPORTED" },
+        { "claim": "If you cancel your order, you will also get a coupon.", "verdict": "NOT_SUPPORTED", "why": "Policy gives a coupon only on orders above Rs 500, never for cancelling." }
+      ]
+    }
+  ]
+}
