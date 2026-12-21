@@ -15,3 +15,8 @@ Each result prints `SUPPORTED` or `NOT_SUPPORTED`, the matched line (or `none`),
 - Qualifiers can be dropped. `Orders of Rs 500 get a discount coupon.` outputs `SUPPORTED | policy: line 2 | claim matches policy line 2 | Orders of Rs 500 get a discount coupon.` The working-day qualifier is also missed: `If the food arrives spoiled, the refund is given within 5 days.` outputs `SUPPORTED | policy: line 5 | claim matches policy line 5 | If the food arrives spoiled, the refund is given within 5 days.`
 - Claims are split only at sentence ends: `Every order is delivered within 15 minutes and orders above Rs 500 get a discount coupon.` outputs `NOT_SUPPORTED | policy: line 1 | answer says 15, 500, policy says 15 | Every order is delivered within 15 minutes and orders above Rs 500 get a discount coupon.`
 - The generic word list in `_missing_condition_terms` (including `order`, `placing`, and `working`) is tuned to this policy; it can overlook meaningful condition qualifiers in other policies.
+
+## Example cases
+
+- `data/policy.txt`: the food delivery policy used as the reference text
+- `data/cases.json`: my three cases (supported, not supported, partly supported), with the expected verdict for every claim
