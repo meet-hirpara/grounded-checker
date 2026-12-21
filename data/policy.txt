@@ -1,0 +1,7 @@
+Food Delivery Policy
+
+1. Every order is delivered within 15 minutes.
+2. Orders above Rs 500 get a discount coupon.
+3. If you cancel within 5 minutes of placing the order, you get a full refund.
+4. If you cancel after 5 minutes of placing the order, you get a 25% refund.
+5. If the food arrives spoiled or the order is wrong, the refund is given within 5 working days.
