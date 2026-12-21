@@ -66,13 +66,22 @@ class PolicyLine:
     text: str
 
 
-def read_policy(path):
+def parse_policy(text):
+    """Parse numbered policy entries, falling back to non-empty text lines."""
     lines = []
-    for raw in Path(path).read_text(encoding="utf-8").splitlines():
+    for raw in text.splitlines():
         match = re.match(r"\s*(\d+)\.\s*(.+)", raw)
         if match:
             lines.append(PolicyLine(int(match.group(1)), match.group(2).strip()))
+    if not lines:
+        lines = [PolicyLine(i, raw.strip()) for i, raw in enumerate(
+            (line for line in text.splitlines() if line.strip()), 1
+        )]
     return lines
+
+
+def read_policy(path):
+    return parse_policy(Path(path).read_text(encoding="utf-8"))
 
 
 def split_claims(answer):
@@ -113,9 +122,16 @@ def check_claim(claim, policy_lines):
 
 def check_answer(reference_text, answer):
     """Return one verdict record per sentence claim in answer."""
-    policy_lines = read_policy(reference_text) if isinstance(reference_text, (str, Path)) and Path(reference_text).exists() else None
-    if policy_lines is None:
-        policy_lines = [PolicyLine(i, t.strip()) for i, t in enumerate(str(reference_text).splitlines(), 1) if t.strip()]
+    if isinstance(reference_text, Path):
+        policy_lines = read_policy(reference_text)
+    elif isinstance(reference_text, str):
+        try:
+            is_file = Path(reference_text).exists()
+        except OSError:
+            is_file = False
+        policy_lines = read_policy(reference_text) if is_file else parse_policy(reference_text)
+    else:
+        policy_lines = parse_policy(str(reference_text))
     return [check_claim(claim, policy_lines) for claim in split_claims(answer)]
 
 

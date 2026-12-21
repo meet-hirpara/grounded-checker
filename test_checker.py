@@ -41,6 +41,29 @@ class CheckerRegressionTest(unittest.TestCase):
         self.assertEqual("SUPPORTED", result["verdict"])
         self.assertEqual("line 5", result["policy_line"])
 
+    def test_policy_text_matches_file_parsing(self):
+        policy_text = self.POLICY.read_text(encoding="utf-8")
+        answer = (
+            "Every order is delivered within 15 minutes. "
+            "Orders above Rs 500 get a discount coupon. "
+            "If you cancel within 5 minutes of placing the order, you get a full refund. "
+            "If you cancel after 5 minutes of placing the order, you get a 25% refund. "
+            "If the food arrives spoiled or the order is wrong, the refund is given within 5 working days."
+        )
+
+        self.assertEqual(
+            check_answer(self.POLICY, answer),
+            check_answer(policy_text, answer),
+        )
+
+    def test_numbered_policy_text_ignores_title_and_numbers(self):
+        result = check_answer(
+            "Food Policy\n1. Every order is delivered within 15 minutes.",
+            "Every order is delivered within 15 minutes.",
+        )[0]
+        self.assertEqual("SUPPORTED", result["verdict"])
+        self.assertEqual("line 1", result["policy_line"])
+
 
 if __name__ == "__main__":
     unittest.main()
